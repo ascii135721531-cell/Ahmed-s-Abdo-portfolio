@@ -1,6 +1,7 @@
 ﻿import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Canvas, useFrame } from "@react-three/fiber";
+import AhmedImage from './assets/Ahmed_abdo.jpg';
 
 const navLinks = ["Home", "About", "Projects", "Contact"];
 const heroLines = [
@@ -174,7 +175,7 @@ function Navbar() {
           }}
         >
           <img
-            src="/src/assets/Ahmed_abdo.jpg"
+            src={AhmedImage}
             alt="Ahmed Abd-Elazeem"
             style={{ width: "100%", height: "100%", objectFit: "cover" }}
           />
