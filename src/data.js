@@ -80,8 +80,8 @@ export const PROJECTS = [
     index: '02',
     title: 'Noir Dine',
     summary:
-      'A restaurant site built as a front-end prototype: full-bleed food photography, a sticky nav and a menu section. It stays a prototype until the menu copy is written properly.',
-    tags: ['HTML', 'CSS', 'Responsive', 'Prototype'],
+      'A restaurant site for a Cairo grill room: full-bleed food photography, a dark three.js hero with 3D tableware drifting behind the title, and a six-dish menu written and laid out end to end.',
+    tags: ['HTML', 'CSS', 'JavaScript', 'Three.js', 'Responsive'],
     image: 'noir.jpg',
     live: 'https://ascii135721531-cell.github.io/2nd_Onsite-s_project/',
     repo: 'https://github.com/ascii135721531-cell/2nd_Onsite-s_project',
