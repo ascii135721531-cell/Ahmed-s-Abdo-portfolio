@@ -7,6 +7,9 @@ import {
   useTransform,
 } from 'framer-motion';
 import Scene from './Scene.jsx';
+import Scene2D from './Scene2D.jsx';
+import SceneBoundary from './SceneBoundary.jsx';
+import { detectWebGL } from '../hooks/useWebGL.js';
 import { PROFILE, ROLES } from '../data.js';
 import { ArrowRight, Download, LinkedIn } from './Icons.jsx';
 
@@ -49,6 +52,7 @@ export default function Hero() {
   const reduce = useReducedMotion();
   const heroRef = useRef(null);
   const [roleIndex, setRoleIndex] = useState(0);
+  const [webgl, setWebgl] = useState(() => detectWebGL());
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
   const canvasOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.15]);
 
@@ -67,7 +71,13 @@ export default function Hero() {
         style={reduce ? undefined : { opacity: canvasOpacity }}
         aria-hidden="true"
       >
-        {reduce ? null : <Scene />}
+        {webgl ? (
+          <SceneBoundary onFail={() => setWebgl(false)}>
+            <Scene onFail={() => setWebgl(false)} />
+          </SceneBoundary>
+        ) : (
+          <Scene2D animate={!reduce} />
+        )}
       </motion.div>
 
       <div className="wrap hero-inner">

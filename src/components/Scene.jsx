@@ -93,7 +93,7 @@ function Dust() {
   );
 }
 
-export default function Scene() {
+export default function Scene({ onFail }) {
   useEffect(() => {
     const onMove = (event) => {
       pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
@@ -105,10 +105,23 @@ export default function Scene() {
 
   return (
     <Canvas
-      dpr={[1, 1.75]}
+      dpr={[1, 2]}
       camera={{ position: [0, 0, 5.6], fov: 42 }}
-      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-      style={{ width: '100%', height: '100%' }}
+      gl={{
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+        failIfMajorPerformanceCaveat: false,
+      }}
+      style={{ width: '100%', height: '100%', display: 'block' }}
+      onCreated={({ gl }) => {
+        const canvas = gl.domElement;
+        const lost = () => {
+          if (onFail) onFail();
+        };
+        canvas.addEventListener('webglcontextlost', lost);
+        canvas.addEventListener('webglcontextcreationerror', lost);
+      }}
     >
       <ambientLight intensity={0.7} />
       <pointLight position={[4, 3, 5]} intensity={55} color="#2be8ff" />
