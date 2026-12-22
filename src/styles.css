@@ -812,7 +812,8 @@ p {
   border-bottom: 1px solid var(--line);
 }
 
-.project--wide .project-media {
+.project--wide .project-media,
+.project--wide .media-ph {
   aspect-ratio: 16 / 6.6;
 }
 
@@ -1246,7 +1247,9 @@ p {
   }
 
   .project--wide .project-media,
-  .project-media {
+  .project--wide .media-ph,
+  .project-media,
+  .media-ph {
     aspect-ratio: 16 / 10;
   }
 

@@ -85,6 +85,7 @@ export const PROJECTS = [
     image: 'noir.jpg',
     live: 'https://ascii135721531-cell.github.io/2nd_Onsite-s_project/',
     repo: 'https://github.com/ascii135721531-cell/2nd_Onsite-s_project',
+    wide: true,
   },
   {
     id: 'store',
@@ -98,5 +99,6 @@ export const PROJECTS = [
     image: null,
     live: null,
     repo: null,
+    wide: true,
   },
 ];
