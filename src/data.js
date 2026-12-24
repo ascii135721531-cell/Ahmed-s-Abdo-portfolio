@@ -13,7 +13,7 @@ export const PROFILE = {
   githubLabel: 'github.com/ascii135721531-cell',
   linkedin: 'https://linkedin.com/in/aaabdelazzem73',
   linkedinLabel: 'linkedin.com/in/aaabdelazzem73',
-  cv: asset('Ahmed_Abdo_CV.pdf'),
+  cv: asset('Ahmed_Abd_El-Azim_CV.pdf'),
 };
 
 export const ROLES = [
